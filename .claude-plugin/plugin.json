@@ -1,6 +1,6 @@
   {
     "name": "emoji-colors",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "description": "Colored text in Claude Code replies: Claude marks text with 🟢 🟡 🔴 🔵, the terminal shows color and hides the marker; elsewhere the emoji stay as plain status marks.",
     "license": "MIT",
     "keywords": ["mod", "colors", "terminal", "emoji", "ui"],
