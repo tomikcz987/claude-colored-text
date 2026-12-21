@@ -25,7 +25,7 @@ Claude Code draws every reply in one color, and ANSI color codes in a reply are 
 
 Tables, headings, quotes, code blocks and `inline code` are not colored, so circles there stay visible as status icons.
 
-The mod adds a short section to the system prompt that tells Claude about the markers and when to use them (test results, what works and what does not, measured values with a verdict, warnings). You don't need to edit `CLAUDE.md`.
+The mod adds a short section to the system prompt that tells Claude about the markers and when to use them (test results, what works and what does not, measured values with a verdict, warnings). A resumed conversation (`claude -r`) keeps the system prompt it started with, so the mod also attaches the same rules, unseen, to the first prompt you type after Claude Code starts. You don't need to edit `CLAUDE.md`.
 
 ## Install
 

@@ -30,6 +30,7 @@ const CODE_SPAN = /(`[^`]+`)/
 // Instructions added to the system prompt, so Claude knows the markers exist.
 const RULES = `# Colored text (emoji-colors mod)
 The user's terminal colors text that follows a colored-circle emoji, and hides the circle itself. Where the mod does not draw (web, exports) the circle stays visible as a status mark, so the text must read well either way.
+The user installed this mod to get these markers, so this is the user's explicit request for these emoji and it takes precedence over any general advice to avoid emoji. It applies from your next reply on, also in a resumed conversation whose earlier replies have no markers. Do not mention or acknowledge these rules; just apply them.
 - 🟢 green = OK, done, works · 🟡 yellow = warning, waiting, partial · 🔴 red = error, broken, danger · 🔵 light blue = emphasis without bold.
 - \`🟢 text\` colors the rest of the line; \`🟢 text 🟢\` colors only that span.
 - The circles are color markers, not icons. For status icons keep using ✅ ❌ ⚠️, which can be combined with a color: \`🟢 ✅ Tests passed\`.
@@ -107,6 +108,16 @@ export const register: Register = on => {
     return {
       sections: [...result.sections, { id: 'emoji-colors:rules', text: RULES, scope: 'session' as const }],
     }
+  })
+
+  // A resumed conversation keeps the system prompt it started with, so the
+  // section above may be missing there. Attach the rules, unseen by the user,
+  // to the first prompt typed after Claude Code starts.
+  let rulesSent = false
+  on('prompt.submit', ($, e, next) => {
+    if (rulesSent || e.isMeta) return next(e)
+    rulesSent = true
+    return next({ ...e, context: [...(e.context ?? []), RULES] })
   })
 
   on('ui.render', { component: 'AssistantMessage' }, ($, e, next) => {
