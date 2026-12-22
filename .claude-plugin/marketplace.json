@@ -1,14 +1,14 @@
-  {
-    "name": "emoji-colors",
-    "description": "Colored text in Claude Code replies, marked with 🟢 🟡 🔴 🔵.",
-    "owner": {
-      "name": "tomikcz987",
-      "url": "https://github.com/tomikcz987"
-    },
-    "plugins": [
-      {
-        "name": "emoji-colors",
-        "source": "./"
-      }
-    ]
-  }
+{
+  "name": "emoji-colors",
+  "description": "Colored text in Claude Code replies, marked with 🟢 🟡 🔴 🔵.",
+  "owner": {
+    "name": "tomikcz987",
+    "url": "https://github.com/tomikcz987"
+  },
+  "plugins": [
+    {
+      "name": "emoji-colors",
+      "source": "./"
+    }
+  ]
+}
