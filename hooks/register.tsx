@@ -15,13 +15,13 @@ import type { Register } from 'claude-code'
  * normal markdown renderer, so circles there stay visible as status icons.
  */
 
-// Colors picked to read well on a dark background next to white text.
-// Edit these to match your own terminal theme.
+// Names from the Claude Code theme, so the colors follow the light or dark theme.
+// To use your own colors, put any hex color here instead, such as '#5FD75F'.
 const COLORS: Record<string, string> = {
-  '🟢': '#5FD75F', // green: OK, done, works
-  '🟡': '#FFD75F', // yellow: warning, waiting, partial
-  '🔴': '#FF5F5F', // red: error, broken, danger
-  '🔵': '#87CEFF', // light blue: emphasis without bold
+  '🟢': 'success', // green: OK, done, works
+  '🟡': 'warning', // yellow: warning, waiting, partial
+  '🔴': 'error', // red: error, broken, danger
+  '🔵': 'suggestion', // light blue: emphasis without bold
 }
 const MARKERS = /(\*\*|🟢|🟡|🔴|🔵)/u
 const HAS_MARKER = /(🟢|🟡|🔴|🔵)/u
@@ -94,11 +94,11 @@ function splitLine(line: string): Piece[] {
   return pieces
 }
 
-// A list bullet at the start of a colored line becomes "• ", since the line
-// is drawn as plain text and markdown would not draw the bullet.
-function bullet(line: string): string {
+// Splits a list item into its indent and its text; null for any other line.
+// The line is drawn as plain text, so markdown would not draw the bullet.
+function bullet(line: string): { indent: number; text: string } | null {
   const m = line.match(/^(\s*)[-*+]\s+(.*)$/)
-  return m ? `${m[1]}• ${m[2]}` : line
+  return m ? { indent: m[1]!.length, text: m[2]! } : null
 }
 
 export const register: Register = on => {
@@ -128,7 +128,7 @@ export const register: Register = on => {
     let inFence = false
     for (const line of e.props.text.split('\n')) {
       if (line.trimStart().startsWith('```')) inFence = !inFence
-      if (!inFence && hasMarker(line)) blocks.push({ line: bullet(line) })
+      if (!inFence && hasMarker(line)) blocks.push({ line })
       else {
         const prev = blocks[blocks.length - 1]
         if (prev && 'md' in prev) prev.md += '\n' + line
@@ -137,10 +137,31 @@ export const register: Register = on => {
     }
     if (!blocks.some(b => 'line' in b)) return next(e)
 
+    // Only the terminal starts a reply with "● " and a two-column indent; the apps do not.
     const { Box, Text, Markdown } = $.ui.resolve(e)
+    const isTerminal = e.surface === 'terminal'
+    const pieces = (line: string) =>
+      splitLine(line).map((p, j) => (
+        <Text key={`s${j}`} {...p.style}>{p.text}</Text>
+      ))
+    // A list item: the bullet in its own column, so wrapped lines stay under the
+    // text. Matches the plain lists: "-" in the terminal, an indented "•" in the apps.
+    const drawLine = (line: string, i: number) => {
+      const item = bullet(line)
+      if (!item) return <Text key={`l${i}`}>{pieces(line)}</Text>
+      return (
+        <Box key={`l${i}`} flexDirection="row" paddingLeft={item.indent + (isTerminal ? 0 : 2)}>
+          <Box flexShrink={0}><Text>{isTerminal ? '- ' : '•'}</Text></Box>
+          <Box flexGrow={1} flexShrink={1} paddingLeft={isTerminal ? 0 : 2}>
+            <Text>{pieces(item.text)}</Text>
+          </Box>
+        </Box>
+      )
+    }
+
     return (
       <Box flexDirection="row">
-        <Text>{e.props.isFirstOfReply ? '● ' : '  '}</Text>
+        {isTerminal ? <Text>{e.props.isFirstOfReply ? '● ' : '  '}</Text> : null}
         <Box flexDirection="column" flexGrow={1}>
           {blocks.map((b, i) =>
             'md' in b ? (
@@ -154,11 +175,7 @@ export const register: Register = on => {
                 <Text key={`p${i}`}> </Text>
               )
             ) : (
-              <Text key={`l${i}`}>
-                {splitLine(b.line).map((p, j) => (
-                  <Text key={`s${j}`} {...p.style}>{p.text}</Text>
-                ))}
-              </Text>
+              drawLine(b.line, i)
             ),
           )}
         </Box>
