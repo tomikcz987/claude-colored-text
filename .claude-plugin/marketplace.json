@@ -1,13 +1,13 @@
 {
-  "name": "emoji-colors",
-  "description": "Colored text in Claude Code replies, marked with 🟢 🟡 🔴 🔵.",
+  "name": "colored-text",
+  "description": "Colored text in Claude Code replies: status colors, any RGB color or a full rainbow.",
   "owner": {
     "name": "tomikcz987",
     "url": "https://github.com/tomikcz987"
   },
   "plugins": [
     {
-      "name": "emoji-colors",
+      "name": "colored-text",
       "source": "./"
     }
   ]

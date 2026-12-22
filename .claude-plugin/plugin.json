@@ -1,7 +1,7 @@
 {
-  "name": "emoji-colors",
-  "version": "1.1.0",
-  "description": "Colored text in Claude Code replies: Claude marks text with 🟢 🟡 🔴 🔵, the desktop app, terminal and VS Code show color and hide the marker; elsewhere the emoji stay as plain status marks.",
+  "name": "colored-text",
+  "version": "1.2.0",
+  "description": "Colored text in Claude Code replies: status colors (🟢 🟡 🔴 🔵), any RGB color or a full rainbow. Works in the desktop app, terminal and VS Code; settings in /colors.",
   "license": "MIT",
   "keywords": [
     "mod",
@@ -9,12 +9,15 @@
     "terminal",
     "desktop",
     "emoji",
+    "rgb",
+    "rainbow",
     "ui"
   ],
   "author": {
     "name": "tomikcz987",
     "url": "https://github.com/tomikcz987"
   },
-  "repository": "https://github.com/tomikcz987/claude-emoji-colors",
-  "homepage": "https://github.com/tomikcz987/claude-emoji-colors"
+  "repository": "https://github.com/tomikcz987/claude-colored-text",
+  "homepage": "https://github.com/tomikcz987/claude-colored-text",
+  "types": "./types/index.d.ts"
 }
