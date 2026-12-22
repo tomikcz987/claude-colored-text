@@ -145,12 +145,13 @@ export const register: Register = on => {
         <Text key={`s${j}`} {...p.style}>{p.text}</Text>
       ))
     // A list item: the bullet in its own column, so wrapped lines stay under the
-    // text. Matches the plain lists: "-" in the terminal, an indented "•" in the apps.
+    // text and the bullet beside the first line (the apps center a row by default).
+    // Matches the plain lists: "-" in the terminal, an indented "•" in the apps.
     const drawLine = (line: string, i: number) => {
       const item = bullet(line)
       if (!item) return <Text key={`l${i}`}>{pieces(line)}</Text>
       return (
-        <Box key={`l${i}`} flexDirection="row" paddingLeft={item.indent + (isTerminal ? 0 : 2)}>
+        <Box key={`l${i}`} flexDirection="row" alignItems="flex-start" paddingLeft={item.indent + (isTerminal ? 0 : 2)}>
           <Box flexShrink={0}><Text>{isTerminal ? '- ' : '•'}</Text></Box>
           <Box flexGrow={1} flexShrink={1} paddingLeft={isTerminal ? 0 : 2}>
             <Text>{pieces(item.text)}</Text>
