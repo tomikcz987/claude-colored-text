@@ -1,6 +1,6 @@
 {
   "name": "colored-text",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Colored text in Claude Code replies: status colors (🟢 🟡 🔴 🔵), any RGB color or a full rainbow. Works in the desktop app, terminal and VS Code; settings in /colors.",
   "license": "MIT",
   "keywords": [
