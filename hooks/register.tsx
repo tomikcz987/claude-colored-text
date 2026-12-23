@@ -104,7 +104,7 @@ const circleRules = ({ circles, rule }: { circles: string; rule: string }) => `#
 The user's Claude Code colors text that follows a colored-circle emoji, and hides the circle itself. Where the mod does not draw (a phone, the web, exports) the circle stays visible as a status mark, so the text must read well either way.
 ${INTRO}
 - ${circles}.
-- \`🔴 text\` colors the rest of the line; \`🔴 text 🔴\` colors only that span. The same goes for every circle. Always write text after a circle. A status that should have a color belongs in a sentence or a list, not in a table.
+- \`🔴 text\` colors the rest of the line; \`🔴 text 🔴\` colors only that span. The same goes for every circle. Never put a span inside a line of the same color, it would lose its color: color either the whole line or, when one value matters, only that value. Always write text after a circle. A status that should have a color belongs in a sentence or a list, not in a table.
 ${rule}
 - The circles are color markers, not icons. For status icons keep using ✅ ❌ ⚠️, which can be combined with a color: \`🔴 ❌ Build failed\`.
 ${LIMITS}`
@@ -226,6 +226,9 @@ function paint(lines: Piece[][], colors: string[]): Piece[][] {
 // A circle with no text after it says something by itself ("Server: 🟢", "🟢, 🟡 and 🔴"), so it stays visible.
 const NOTHING_TO_COLOR = /^\s*(?:$|[,.;:!?)\]|/]|🟢|🟡|🔴|🔵)/u
 
+// A circle right behind a word ("-62 dBm🔵.") can only be the end of a span.
+const ENDS_SPAN = /[^\s:;,(\[|/🟢🟡🔴🔵]$/u
+
 // Whether every ** of a line has its pair: one opens in front of text and one closes behind it.
 const canOpen = (text: string, at: number) => /\S/.test(text[at + 2] ?? '')
 const canClose = (text: string, at: number) => /\S/.test(text[at - 1] ?? '')
@@ -243,6 +246,8 @@ function splitLine(line: string, colors: Palette, ground: Ground): Piece[] {
   let color: string | undefined
   // The circles whose span has not ended yet; the last one gives the color.
   const open: string[] = []
+  // The circles that already ended a span on this line.
+  const ended = new Set<string>()
   let bold = false
   let dropSpace = false
   const toggleBold = hasBold(line)
@@ -280,6 +285,12 @@ function splitLine(line: string, colors: Palette, ground: Ground): Piece[] {
         if (last && last.text.endsWith(' ')) last.text = last.text.slice(0, -1)
         open.pop()
         color = open.length ? colors[open[open.length - 1]!] : undefined
+        ended.add(token)
+      } else if (ended.has(token) && NOTHING_TO_COLOR.test(part.slice(at)) && ENDS_SPAN.test(part.slice(0, m.index))) {
+        // "🔵 text 🔵 value🔵. More" is a span inside a line of the same color: the
+        // value stands out by having no color, and after it the line's color goes on.
+        open.push(token)
+        color = colors[token]
       } else if (NOTHING_TO_COLOR.test(part.slice(at))) {
         plain(token, exact)
       } else {
