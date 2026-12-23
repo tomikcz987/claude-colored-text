@@ -12,6 +12,8 @@
 
 *Claude Code in the terminal*
 
+⭐ **Like the colors?** Give the repository a star on GitHub. It helps other Claude Code users find the mod.
+
 Claude Code draws every reply in one color, and ANSI color codes in a reply are stripped. This mod lets Claude color parts of its answer: status colors with a colored-circle emoji in front of the text, [any RGB color](#more-colors-rgb) for names and things, or a whole reply as a rainbow. You choose how much in [`/colors`](#customize). In the desktop app, the terminal and VS Code the circle disappears and only the color is left. Where the mod does not draw (claude.ai on the web, the mobile app, exports, `/copy`), the circles stay visible, so the reply still reads well as plain status marks.
 
 ## Where it works
@@ -68,17 +70,6 @@ claude plugin install colored-text --marketplace tomikcz987/claude-colored-text
 
 Start a new session after installing so the rules reach Claude.
 
-### Coming from emoji-colors
-
-This mod was called `emoji-colors` up to version 1.1.0. The old one does not turn into the new one by itself, so remove it and install `colored-text` as shown above:
-
-```
-claude plugin uninstall emoji-colors@emoji-colors
-claude plugin marketplace remove emoji-colors
-```
-
-⭐ **Like the colors?** Give the repository a star on GitHub. It helps other Claude Code users find the mod.
-
 ## Customize
 
 Type `/colors`. A pane opens with a live preview; it works while Claude is busy, too.
@@ -121,9 +112,27 @@ Claude can also draw words in any RGB color: `connect the [red](#E53935) wire` s
 - **always**: Claude colors ordinary white text too, to suit the content and the topic. Status keeps its basic colors and follows the level in `Agent status colors`. `Shade` says how soft or bright the colors are. Every colored word carries its color code, so this uses the most tokens.
 - **I love rainbows**: the mod paints ordinary text as a rainbow. It does so by itself, so it costs no extra tokens in replies. Claude only marks status, in bold, by the level in `Agent status colors`. With `off` the whole reply is just a rainbow. Headings, tables, code and lines with other markdown stay as they are.
 
+![A reply painted as a rainbow, with status colors standing out](screenshot-rainbow.png)
+
+*I love rainbows, with status colors at the level info*
+
 A phone does not show these colors; some words may look like blue links there.
 
 Colors in wiring instructions are only an aid. Check what each wire really is before you connect it.
+
+### Just ask
+
+The settings are only the default: they tell Claude when to use color, and what you ask for in the chat comes first. Say it in your own words, for example:
+
+- "Ignore the color rules and draw me a Christmas tree."
+- "Add some presents and a fireplace."
+- "No colors in this answer, please."
+
+![A Christmas tree and a fireplace drawn with colored text in the terminal](screenshot-christmas.png)
+
+*Not an image: Claude drew this in the terminal as text with RGB colors*
+
+A picture like this carries many color codes, so it uses far more tokens than an ordinary reply. The rainbow is painted by the mod, so asking in the chat does not turn it off; use `/colors` for that.
 
 ### Update check
 
@@ -157,3 +166,7 @@ To get colors in the desktop app, run the session there: start a new local sessi
 ## License
 
 MIT
+
+---
+
+⭐ **Like the colors?** Give the repository a star on GitHub. It helps other Claude Code users find the mod.
